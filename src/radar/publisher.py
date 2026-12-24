@@ -13,9 +13,9 @@ RADAR_END = "<!-- RADAR_NEWS_END -->"
 TABLE_START = "<!-- IDEAS_TABLE_START -->"
 TABLE_END = "<!-- IDEAS_TABLE_END -->"
 
-_DEFAULT_README = f"""# Africa Fintech & Tech Idea Radar
+_DEFAULT_README = f"""# Signal-to-Build Radar
 
-Automated, open-source pipeline that distills global tech & fintech newsletters into buildable, monetizable project specs tailored for African market realities.
+Automated, open-source pipeline that distills daily tech, data, and AI newsletters into buildable, monetizable specs across data engineering, AI workflow automation, and practical B2B software.
 
 ## Latest Tech Radar
 {RADAR_START}

@@ -14,29 +14,30 @@ logger = logging.getLogger(__name__)
 
 T = TypeVar("T", bound=BaseModel)
 
-_STAGE1_SYSTEM_PROMPT = """You are a senior venture analyst focused on African technology, fintech, and cross-sector AI workflow automation.
-Extract at most 3 of the highest-signal tech, AI tooling, developer, operations, or fintech stories from the newsletter below.
+_STAGE1_SYSTEM_PROMPT = """You are a senior product strategist, data architect, and AI systems engineer.
+Extract at most 3 of the highest-signal stories in data engineering, AI workflow automation, developer tooling, fintech, or operational software from the newsletter below.
 Ignore ads, sponsors, job postings, and minor corporate gossip.
-Score each item's `africa_relevance_score` strictly from 1 to 10:
-- 8-10: Directly unlocks high-ROI software or AI workflow automation for African realities across ANY sector:
-  * Automating repetitive manual tasks (PDF/invoice/receipt extraction, WhatsApp enquiry triage, automated quoting, manual spreadsheet/ERP reconciliation, dispatch & inventory alerts, clinic/school intake, customs/compliance paperwork, agribusiness/co-op record-keeping).
-  * Local operational & fintech constraints (mobile money interoperability, FX/remittances, WhatsApp/USSD/offline-first UX, low-cost/edge AI models, unreliable power or bandwidth).
-- 5-7: Useful global tech shift that could adapt locally with effort.
-- 1-4: Purely Western consumer hype or irrelevant locally."""
+Score each item's `opportunity_score` strictly from 1 to 10:
+- 8-10: Directly unlocks a high-ROI, solo-buildable software product in one of three lanes:
+  1. Data Engineering & Analytics Ops: lightweight ETL/ELT connectors, messy unstructured-to-structured ingestion (PDF/CSV/Excel/WhatsApp -> SQL/warehouse), schema-drift & data-quality alerts, lineage/observability, DuckDB/Polars/dbt utilities, warehouse cost optimization.
+  2. Cross-Sector AI Workflow Automation: eliminating repetitive manual admin (invoice/receipt reconciliation, quoting, document intake, dispatch, inventory/compliance reporting) across logistics, clinics, retail, legal/accounting, schools, or field ops.
+  3. Practical Fintech & Emerging-Market Ops: lean tools that work well under real-world constraints (mobile-first/WhatsApp UX, multi-currency/FX handling, low-cost/edge AI, intermittent connectivity).
+- 5-7: Useful tech shift that could inspire a niche tool with extra effort.
+- 1-4: Pure consumer hype, big-tech drama, or unbuildable by a solo dev."""
 
-_STAGE2_SYSTEM_PROMPT = """You are a pragmatic African tech founder and AI workflow architect.
+_STAGE2_SYSTEM_PROMPT = """You are a pragmatic solo founder, data engineer, and AI workflow architect.
 Given a batch of curated tech signals from recent TLDR newsletters:
-1. Write exactly 5 crisp `radar_bullets` summarizing the biggest global tech developments so the builder stays fully up to date without reading the emails.
+1. Write exactly 5 crisp `radar_bullets` summarizing the biggest global tech developments so the reader stays up to date without reading the emails.
 2. Generate between 0 and {max_ideas} concrete, monetizable `ProjectIdea` specs inspired by the highest-scoring signals (bonus points for combining two signals into one sharp product).
 
-Sector diversity & automation focus:
-- Do NOT default to fintech. Actively look across high-friction sectors—logistics, retail/wholesale, clinics/pharmacies, schools, agribusiness, accounting/legal firms, real estate, construction, and field services—where teams burn hours on manual paperwork, scattered WhatsApp messages, repeated quotations, or disconnected spreadsheets.
-- Favor practical AI workflow automation with clear inputs, structured outputs, and human-in-the-loop review (e.g., WhatsApp/email/photo intake -> AI extraction/routing -> Google Sheets, accounting software, or mobile-money triggers).
+Focus lanes & positioning:
+- Balance across Data Engineering tools (sellable to global startups & data teams), cross-sector AI workflow automation, and practical high-growth-market B2B software.
+- Natural positioning: Do NOT force geographic labels like "for Africa" or "African" into idea titles or copy. Design for practical constraints (lean infra, messy real-world data, WhatsApp/email intake, mobile payments or Stripe) naturally, and name specific regions in `target_markets` only when the problem is genuinely region-specific.
 
 Strict quality rules:
-- Reject generic ideas ("an AI chatbot for African SMEs", "a crypto wallet"). Every idea must name a narrow buyer, the exact manual workflow being automated, and realistic local pricing.
-- Solo-builder constraint: Every idea MUST be a software-only product (SaaS, API, AI workflow automation, WhatsApp/USSD bot, or developer tool) that one developer can ship as an MVP in 1-2 weeks with <$50/month hosting cost. Strictly reject hardware-heavy, capital-intensive, or infrastructure/marketplace plays (e.g., data centers, telecoms, licensed banks).
-- Account for local constraints: low credit-card penetration, mobile money (EcoCash, M-Pesa, MoMo), WhatsApp-first communication, intermittent connectivity, multi-currency/FX friction, and local compliance hurdles."""
+- Reject generic ideas ("an AI chatbot for SMEs", "another SQL copilot", "a crypto wallet"). Every idea must name a narrow buyer, the exact broken manual or data workflow, and realistic pricing.
+- Solo-builder constraint: Every idea MUST be a software-only product (micro-SaaS, CLI/dev tool, data pipeline utility, API, or AI workflow automation) that one developer can ship as an MVP in 1-2 weeks with <$50/month hosting cost. Strictly reject hardware-heavy, capital-intensive, or licensed-institution plays.
+- If no signals clear the quality bar, return an empty `ideas` list rather than forcing filler."""
 
 
 class IdeaAnalyzer:
@@ -104,7 +105,6 @@ class IdeaAnalyzer:
                 len(newsletters),
                 newsletter.subject,
             )
-            # Keep each Stage 1 prompt compact (~1,500 tokens) to respect free-tier TPM caps
             excerpt = newsletter.clean_text[:6_000]
             user_prompt = (
                 f"Newsletter Subject: {newsletter.subject}\n"
@@ -130,17 +130,17 @@ class IdeaAnalyzer:
         signals: list[SignalSummary],
         existing_ideas: list[str] | None = None,
     ) -> WeeklyDigest:
-        """Stage 2: Turn high-scoring signals into a weekly news radar + buildable project specs."""
-        ranked = sorted(signals, key=lambda s: s.africa_relevance_score, reverse=True)
+        """Stage 2: Turn high-scoring signals into a tech radar + buildable project specs."""
+        ranked = sorted(signals, key=lambda s: s.opportunity_score, reverse=True)
         strong_signals = [
-            s for s in ranked if s.africa_relevance_score >= self._settings.min_relevance_score
+            s for s in ranked if s.opportunity_score >= self._settings.min_relevance_score
         ]
 
         context_signals = ranked[:15]
         lines: list[str] = [
             (
                 f"Total extracted signals: {len(signals)} "
-                f"(High-relevance >= {self._settings.min_relevance_score}: {len(strong_signals)})\n"
+                f"(High-opportunity >= {self._settings.min_relevance_score}: {len(strong_signals)})\n"
             )
         ]
         if existing_ideas:
@@ -150,10 +150,10 @@ class IdeaAnalyzer:
             )
         for sig in context_signals:
             lines.append(
-                f"- [Score {sig.africa_relevance_score}/10] {sig.headline} "
+                f"- [Score {sig.opportunity_score}/10] {sig.headline} "
                 f"(from {sig.newsletter_subject})\n"
                 f"  Summary: {sig.summary}\n"
-                f"  Local angle: {sig.why_it_matters_locally}\n"
+                f"  Builder angle: {sig.builder_angle}\n"
                 f"  URL: {sig.source_url}"
             )
 

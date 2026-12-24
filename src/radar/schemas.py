@@ -20,14 +20,14 @@ class SignalSummary(BaseModel):
     headline: str
     summary: str = Field(description="2-sentence factual summary of the tech or market trend.")
     source_url: str = Field(description="Primary source URL if present in the text, else 'N/A'.")
-    africa_relevance_score: int = Field(
-        description="Integer from 1 to 10 scoring relevance to real friction in African markets."
-    )
-    why_it_matters_locally: str = Field(
+    opportunity_score: int = Field(
         description=(
-            "1 sentence tying this trend to African businesses, manual workflow automation, "
-            "fintech, operations, or infrastructure."
+            "Integer from 1 to 10 scoring buildable, monetizable opportunity for a solo builder "
+            "in data engineering, AI workflow automation, or practical B2B software."
         )
+    )
+    builder_angle: str = Field(
+        description="1 sentence explaining the concrete product or automation opportunity."
     )
 
 
@@ -40,11 +40,12 @@ class ExtractionBatch(BaseModel):
 
 
 class ProjectIdea(BaseModel):
-    """Stage 2 output: a buildable, monetizable project spec grounded in African constraints."""
+    """Stage 2 output: a buildable, monetizable project spec."""
 
-    slug: str = Field(description="Lowercase kebab-case filename slug, e.g. clinic-intake-bot.")
+    slug: str = Field(description="Lowercase kebab-case filename slug, e.g. dbt-cost-guard.")
     title: str
     domain: Literal[
+        "Data-Engineering",
         "AI-Workflows",
         "SME-Tools",
         "Fintech",
@@ -58,20 +59,20 @@ class ProjectIdea(BaseModel):
     ]
     global_signal: str = Field(description="The specific TLDR story or trend that inspired this.")
     local_problem: str = Field(
-        description="Concrete pain point and why Western products fail in African markets."
+        description="Concrete workflow friction or data pain point and why incumbents miss it."
     )
     target_markets: list[str] = Field(
-        description="Relevant markets, e.g. ['Zimbabwe', 'Kenya', 'Nigeria', 'Pan-African']."
+        description="Primary buyer segment or regions, e.g. ['Global Data Teams', 'Emerging-Market SMEs']."
     )
     monetization_model: str = Field(
-        description="Realistic B2B or B2C revenue path aligned with local purchasing power."
+        description="Realistic B2B SaaS, usage-based, or micro-SaaS pricing path."
     )
     lean_mvp_scope: list[str] = Field(
         description="3 to 5 concrete features buildable in 1 to 2 weeks."
     )
     recommended_stack: list[str]
     reality_check: str = Field(
-        description="Regulatory, integration, data-quality, change-management, or distribution hurdles."
+        description="Integration, data-quality, distribution, compliance, or adoption hurdles."
     )
 
 

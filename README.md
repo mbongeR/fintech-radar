@@ -1,6 +1,7 @@
-# Africa Fintech & Tech Idea Radar
+# Signal-to-Build Radar
 
-Automated, open-source pipeline that distills global tech & fintech newsletters into buildable, monetizable project specs tailored for African market realities.
+Automated, open-source pipeline that distills daily tech, data, and AI newsletters into buildable, monetizable specs across data engineering, AI workflow automation, and practical B2B software.
+
 
 ## Latest Tech Radar
 <!-- RADAR_NEWS_START -->
