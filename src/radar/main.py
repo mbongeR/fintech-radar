@@ -38,6 +38,14 @@ def _confirm_trash(settings: Settings) -> int:
     return 0
 
 
+def _load_existing_ideas(repo_root: Path) -> list[str]:
+    """Read previously published idea slugs from ideas/ so Stage 2 avoids duplicates."""
+    ideas_dir = repo_root / "ideas"
+    if not ideas_dir.exists():
+        return []
+    return sorted(p.stem for p in ideas_dir.glob("*.md"))
+
+
 def _run_pipeline(settings: Settings, *, dry_run: bool, limit: int | None) -> int:
     """Phase 1: Fetch -> Analyze -> Publish -> Record processed UIDs."""
     fetch_limit = limit if limit is not None else settings.max_emails_per_run
@@ -49,8 +57,15 @@ def _run_pipeline(settings: Settings, *, dry_run: bool, limit: int | None) -> in
         logger.info("No newsletters found in Gmail label '%s'. Exiting cleanly.", settings.gmail_label)
         return 0
 
-    logger.info("Fetched %d newsletter(s) from '%s'.", len(newsletters), settings.gmail_label)
-    digest = IdeaAnalyzer(settings).analyze(newsletters)
+    existing_ideas = _load_existing_ideas(settings.repo_root)
+    logger.info(
+        "Fetched %d newsletter(s) from '%s' (%d existing idea(s) loaded for deduplication).",
+        len(newsletters),
+        settings.gmail_label,
+        len(existing_ideas),
+    )
+
+    digest = IdeaAnalyzer(settings).analyze(newsletters, existing_ideas=existing_ideas)
 
     if dry_run:
         print("\n=== DRY RUN: WEEKLY TECH RADAR ===")

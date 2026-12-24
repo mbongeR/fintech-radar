@@ -121,19 +121,29 @@ class IdeaAnalyzer:
 
         return all_signals
 
-    def synthesize_digest(self, signals: list[SignalSummary]) -> WeeklyDigest:
+    def synthesize_digest(
+        self,
+        signals: list[SignalSummary],
+        existing_ideas: list[str] | None = None,
+    ) -> WeeklyDigest:
         """Stage 2: Turn high-scoring signals into a weekly news radar + buildable project specs."""
         ranked = sorted(signals, key=lambda s: s.africa_relevance_score, reverse=True)
         strong_signals = [
             s for s in ranked if s.africa_relevance_score >= self._settings.min_relevance_score
         ]
 
-        # Always pass top 15 signals so radar_bullets stay comprehensive, while highlighting top candidates
         context_signals = ranked[:15]
         lines: list[str] = [
-            (f"Total extracted signals: {len(signals)} "
-            f"(High-relevance >= {self._settings.min_relevance_score}: {len(strong_signals)})\n")
+            (
+                f"Total extracted signals: {len(signals)} "
+                f"(High-relevance >= {self._settings.min_relevance_score}: {len(strong_signals)})\n"
+            )
         ]
+        if existing_ideas:
+            recent_slugs = ", ".join(existing_ideas[-40:])
+            lines.append(
+                f"Already published ideas (DO NOT repeat or pitch near-duplicates): {recent_slugs}\n"
+            )
         for sig in context_signals:
             lines.append(
                 f"- [Score {sig.africa_relevance_score}/10] {sig.headline} "
@@ -153,7 +163,11 @@ class IdeaAnalyzer:
             temperature=0.5,
         )
 
-    def analyze(self, newsletters: list[RawNewsletter]) -> WeeklyDigest:
+    def analyze(
+        self,
+        newsletters: list[RawNewsletter],
+        existing_ideas: list[str] | None = None,
+    ) -> WeeklyDigest:
         """Run full two-stage analysis on a batch of newsletters."""
         signals = self.extract_signals(newsletters)
         if not signals:
@@ -161,4 +175,4 @@ class IdeaAnalyzer:
                 radar_bullets=["No notable tech signals extracted in this run."],
                 ideas=[],
             )
-        return self.synthesize_digest(signals)
+        return self.synthesize_digest(signals, existing_ideas=existing_ideas)

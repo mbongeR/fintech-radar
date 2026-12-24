@@ -2,8 +2,10 @@ name: Africa Fintech Idea Radar
 
 on:
   schedule:
+    # Temporary backlog drain: every 4 hours (60 emails/day) -> clears 143 in ~3 days
+    - cron: "0 */4 * * *"
     # Twice a week: Tuesday and Friday at 08:00 UTC (10:00 AM CAT)
-    - cron: "0 8 * * 2,5"
+    #- cron: "0 8 * * 2,5"
   workflow_dispatch: 
 
 permissions:
