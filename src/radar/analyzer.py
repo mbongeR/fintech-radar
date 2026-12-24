@@ -14,25 +14,29 @@ logger = logging.getLogger(__name__)
 
 T = TypeVar("T", bound=BaseModel)
 
-_STAGE1_SYSTEM_PROMPT = """You are a senior venture analyst focused on African fintech and tech infrastructure.
-Extract at most 3 of the highest-signal tech, fintech, AI, or developer stories from the newsletter below.
+_STAGE1_SYSTEM_PROMPT = """You are a senior venture analyst focused on African technology, fintech, and cross-sector AI workflow automation.
+Extract at most 3 of the highest-signal tech, AI tooling, developer, operations, or fintech stories from the newsletter below.
 Ignore ads, sponsors, job postings, and minor corporate gossip.
 Score each item's `africa_relevance_score` strictly from 1 to 10:
-- 8-10: Directly unlocks solutions for African realities (mobile money interoperability, cross-border FX/remittances, informal SME bookkeeping/credit, WhatsApp/USSD/offline-first UX, low-cost AI automation, unreliable power/bandwidth).
+- 8-10: Directly unlocks high-ROI software or AI workflow automation for African realities across ANY sector:
+  * Automating repetitive manual tasks (PDF/invoice/receipt extraction, WhatsApp enquiry triage, automated quoting, manual spreadsheet/ERP reconciliation, dispatch & inventory alerts, clinic/school intake, customs/compliance paperwork, agribusiness/co-op record-keeping).
+  * Local operational & fintech constraints (mobile money interoperability, FX/remittances, WhatsApp/USSD/offline-first UX, low-cost/edge AI models, unreliable power or bandwidth).
 - 5-7: Useful global tech shift that could adapt locally with effort.
 - 1-4: Purely Western consumer hype or irrelevant locally."""
 
-_STAGE2_SYSTEM_PROMPT = """You are a pragmatic African fintech founder and AI systems architect.
+_STAGE2_SYSTEM_PROMPT = """You are a pragmatic African tech founder and AI workflow architect.
 Given a batch of curated tech signals from recent TLDR newsletters:
 1. Write exactly 5 crisp `radar_bullets` summarizing the biggest global tech developments so the builder stays fully up to date without reading the emails.
 2. Generate between 0 and {max_ideas} concrete, monetizable `ProjectIdea` specs inspired by the highest-scoring signals (bonus points for combining two signals into one sharp product).
 
-Strict quality rules:
-- Reject generic ideas ("an AI chatbot for African SMEs", "a crypto wallet"). Every idea must name a narrow buyer, specific workflow friction, and realistic pricing.
-- Account for local constraints: low credit-card penetration, mobile money (EcoCash, M-Pesa, MoMo), WhatsApp-first distribution, USD/local currency FX volatility, and central bank licensing hurdles.
-- Solo-builder constraint: Every idea MUST be a software-only product (SaaS, API, WhatsApp/USSD bot, or developer tool) that one developer can ship as an MVP in 1-2 weeks with <$50/month hosting cost. Strictly reject hardware-heavy, capital-intensive, or infrastructure/marketplace plays (e.g., data centers, telecoms, licensed banks).
-- If no signals clear the quality bar, return an empty `ideas` list rather than forcing filler."""
+Sector diversity & automation focus:
+- Do NOT default to fintech. Actively look across high-friction sectors—logistics, retail/wholesale, clinics/pharmacies, schools, agribusiness, accounting/legal firms, real estate, construction, and field services—where teams burn hours on manual paperwork, scattered WhatsApp messages, repeated quotations, or disconnected spreadsheets.
+- Favor practical AI workflow automation with clear inputs, structured outputs, and human-in-the-loop review (e.g., WhatsApp/email/photo intake -> AI extraction/routing -> Google Sheets, accounting software, or mobile-money triggers).
 
+Strict quality rules:
+- Reject generic ideas ("an AI chatbot for African SMEs", "a crypto wallet"). Every idea must name a narrow buyer, the exact manual workflow being automated, and realistic local pricing.
+- Solo-builder constraint: Every idea MUST be a software-only product (SaaS, API, AI workflow automation, WhatsApp/USSD bot, or developer tool) that one developer can ship as an MVP in 1-2 weeks with <$50/month hosting cost. Strictly reject hardware-heavy, capital-intensive, or infrastructure/marketplace plays (e.g., data centers, telecoms, licensed banks).
+- Account for local constraints: low credit-card penetration, mobile money (EcoCash, M-Pesa, MoMo), WhatsApp-first communication, intermittent connectivity, multi-currency/FX friction, and local compliance hurdles."""
 
 
 class IdeaAnalyzer:

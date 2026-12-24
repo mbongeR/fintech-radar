@@ -24,7 +24,10 @@ class SignalSummary(BaseModel):
         description="Integer from 1 to 10 scoring relevance to real friction in African markets."
     )
     why_it_matters_locally: str = Field(
-        description="1 sentence tying this trend to African fintech, SMEs, payments, or infra."
+        description=(
+            "1 sentence tying this trend to African businesses, manual workflow automation, "
+            "fintech, operations, or infrastructure."
+        )
     )
 
 
@@ -39,15 +42,19 @@ class ExtractionBatch(BaseModel):
 class ProjectIdea(BaseModel):
     """Stage 2 output: a buildable, monetizable project spec grounded in African constraints."""
 
-    slug: str = Field(description="Lowercase kebab-case filename slug, e.g. ussd-fx-hedging-bot.")
+    slug: str = Field(description="Lowercase kebab-case filename slug, e.g. clinic-intake-bot.")
     title: str
     domain: Literal[
-        "Fintech",
+        "AI-Workflows",
         "SME-Tools",
+        "Fintech",
         "Payments-FX",
+        "Logistics-Ops",
         "AgriTech",
+        "HealthTech",
+        "EdTech",
+        "Legal-Admin",
         "Infra-DevTools",
-        "AI-Agents",
     ]
     global_signal: str = Field(description="The specific TLDR story or trend that inspired this.")
     local_problem: str = Field(
@@ -64,7 +71,7 @@ class ProjectIdea(BaseModel):
     )
     recommended_stack: list[str]
     reality_check: str = Field(
-        description="Regulatory, mobile-money integration, FX, or distribution hurdles."
+        description="Regulatory, integration, data-quality, change-management, or distribution hurdles."
     )
 
 
