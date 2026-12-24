@@ -1,0 +1,54 @@
+name: Africa Fintech Idea Radar
+
+on:
+  schedule:
+    # Twice a week: Tuesday and Friday at 08:00 UTC (10:00 AM CAT)
+    - cron: "0 8 * * 2,5"
+  workflow_dispatch: # Lets you trigger a run manually from GitHub's Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  generate-ideas:
+    runs-on: ubuntu-latest
+    env:
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      GMAIL_LABEL: TLDR
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Run quality checks
+        run: |
+          uv run ruff check .
+          uv run pytest
+
+      - name: Phase 1 - Fetch newsletters and generate specs
+        run: uv run python -m radar.main
+
+      - name: Commit and push generated ideas
+        id: git_push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ideas/ README.md
+          if git diff --cached --quiet; then
+            echo "No new changes to commit."
+          else
+            git commit -m "chore(radar): publish weekly ideas $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Phase 2 - Move processed emails to Gmail Trash
+        if: success()
+        run: uv run python -m radar.main --confirm-trash
