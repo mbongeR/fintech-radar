@@ -5,19 +5,21 @@ Automated, open-source pipeline that distills daily tech, data, and AI newslette
 
 ## Latest Tech Radar
 <!-- RADAR_NEWS_START -->
-_Updated 2026-12-24_
+_Updated 2026-12-25_
 
-- Liquid’s d1-ultra multimodal decision model ships via API, offering high-accuracy visual QA for circuit-board defect detection at $0.042 / M tokens.
-- Cloudflare launches Logpush Transformers, letting users write SQL to filter, redact, and reshape logs at the edge before export.
-- Companies are rolling out internal “vibe-coding” low-code AI platforms that let non-engineers build custom tools while keeping data on-prem.
-- Ramp’s Glass AI workspace centralises prompts, workflows and usage metrics, cutting enterprise AI spend by ~30% and scaling knowledge reuse.
-- Anthropic’s dynamic workflows let Claude orchestrate multiple agents with budget caps, and now emit OpenTelemetry traces for full observability.
+- Earendil’s Pi Roam OS goes open source, letting users build, share and self‑reprogram autonomous agents with role‑based permissions.
+- Google launches Gemini Helium, a low‑cost, high‑throughput LLM API optimized for batch inference and multi‑step tasks.
+- Stripe Vault enables tokenized card storage and single‑use cryptograms for AI agents, simplifying cross‑processor payments.
+- Figma’s Data OS and Databricks Unity Ontology introduce Git‑backed, governed context layers for AI agents to read/write business knowledge.
+- Meta’s Muse Network adds cross‑user AI agent collaboration via WhatsApp, paving the way for multi‑party automated workflows.
 <!-- RADAR_NEWS_END -->
 
 ## Project Idea Bank
 <!-- IDEAS_TABLE_START -->
 | Date | Domain | Idea | Target Markets |
 | :--- | :--- | :--- | :--- |
+| 2026-12-25 | `AI-Workflows` | [WhatsApp Multi‑Agent Workflow Builder](ideas/2026-12-25-whatsapp-pi-roam-multiagent-workflow.md) | Global SMBs using WhatsApp for sales & support, Emerging‑market enterprises with low‑cost mobile workflows |
+| 2026-12-25 | `Data-Engineering` | [Helium‑ETL: Cheap LLM‑Powered Data Ingestion](ideas/2026-12-25-gemini-helium-etl-connector.md) | Global data teams at Series‑A/B startups, Consultancies building client data pipelines |
 | 2026-12-24 | `Data-Engineering` | [Edge Log Transformer SaaS](ideas/2026-12-24-cloudflare-log-transform-saas.md) | Global SaaS startups, Enterprise DevOps teams |
 | 2026-12-24 | `Infra-DevTools` | [AI‑Terraform OPA Gatekeeper](ideas/2026-12-24-terraform-opa-gatekeeper.md) | Mid-size cloud‑first companies, DevOps teams using AI code assistants |
 | 2026-12-24 | `Fintech` | [Multimodal Credit Scoring API for Mobile‑Money Lenders](ideas/2026-12-24-multimodal-mobile-money-credit-api.md) | Kenya, Nigeria, Ghana, Tanzania |
