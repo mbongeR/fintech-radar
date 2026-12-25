@@ -2,9 +2,15 @@ from __future__ import annotations
 
 import logging
 import time
-from typing import TypeVar
+from typing import Literal, TypeVar
 
-from openai import APIConnectionError, APITimeoutError, OpenAI, RateLimitError
+from openai import (
+    APIConnectionError,
+    APITimeoutError,
+    BadRequestError,
+    OpenAI,
+    RateLimitError,
+)
 from pydantic import BaseModel
 
 from radar.config import Settings
@@ -51,6 +57,24 @@ class IdeaAnalyzer:
             timeout=60.0,
         )
 
+    @staticmethod
+    def _is_json_validate_failure(exc: BadRequestError) -> bool:
+        body = exc.body
+        if isinstance(body, dict):
+            err = body.get("error")
+            if isinstance(err, dict) and err.get("code") == "json_validate_failed":
+                return True
+        return "json_validate_failed" in str(exc) or "Failed to generate JSON" in str(exc)
+
+    @staticmethod
+    def _extract_failed_generation(exc: BadRequestError) -> str:
+        body = exc.body
+        if isinstance(body, dict):
+            err = body.get("error")
+            if isinstance(err, dict) and err.get("failed_generation"):
+                return str(err["failed_generation"])[:300]
+        return ""
+
     def _parse_with_retry(
         self,
         *,
@@ -58,9 +82,11 @@ class IdeaAnalyzer:
         user_content: str,
         response_model: type[T],
         temperature: float,
+        reasoning_effort: Literal["low", "medium", "high"] = "low",
+        max_completion_tokens: int = 4096,
         max_retries: int = 3,
     ) -> T:
-        """Call OpenAI-compatible structured parse endpoint with exponential backoff."""
+        """Call OpenAI-compatible structured parse endpoint with retry on transient/JSON errors."""
         for attempt in range(1, max_retries + 1):
             try:
                 completion = self._client.chat.completions.parse(
@@ -71,7 +97,8 @@ class IdeaAnalyzer:
                     ],
                     response_format=response_model,
                     temperature=temperature,
-                    max_completion_tokens=4096,
+                    max_completion_tokens=max_completion_tokens,
+                    extra_body={"reasoning_effort": reasoning_effort},
                 )
                 parsed = completion.choices[0].message.parsed
                 if parsed is None:
@@ -79,6 +106,21 @@ class IdeaAnalyzer:
                         f"Model returned empty/refused structured output for {response_model.__name__}."
                     )
                 return parsed
+            except BadRequestError as exc:
+                if not self._is_json_validate_failure(exc) or attempt == max_retries:
+                    snippet = self._extract_failed_generation(exc)
+                    if snippet:
+                        logger.error("Groq failed_generation preview: %s", snippet)
+                    raise
+                wait_seconds = 15 * attempt
+                logger.warning(
+                    "Groq structured JSON validation failed (%s). Retrying in %ss (attempt %d/%d)...",
+                    self._extract_failed_generation(exc) or "empty failed_generation",
+                    wait_seconds,
+                    attempt,
+                    max_retries,
+                )
+                time.sleep(wait_seconds)
             except (RateLimitError, APITimeoutError, APIConnectionError) as exc:
                 if attempt == max_retries:
                     raise
@@ -117,6 +159,8 @@ class IdeaAnalyzer:
                 user_content=user_prompt,
                 response_model=ExtractionBatch,
                 temperature=0.2,
+                reasoning_effort="low",
+                max_completion_tokens=2048,
             )
             all_signals.extend(batch.signals)
 
@@ -165,6 +209,8 @@ class IdeaAnalyzer:
             user_content="\n".join(lines),
             response_model=WeeklyDigest,
             temperature=0.5,
+            reasoning_effort="low",
+            max_completion_tokens=4096,
         )
 
     def analyze(

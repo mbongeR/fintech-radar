@@ -143,7 +143,9 @@ class GmailClient:
         if status != "OK" or not data or not data[0]:
             return []
 
-        uids = data[0].decode().split()
+        uids = sorted(data[0].decode().split(), key=int)
+        if limit is not None:
+            uids = uids[:limit]  # Oldest N emails first (FIFO) so backlog always drains
         if limit is not None:
             uids = uids[-limit:]  # Most recent N emails
 
