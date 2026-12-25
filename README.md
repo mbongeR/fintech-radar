@@ -7,17 +7,19 @@ Automated, open-source pipeline that distills daily tech, data, and AI newslette
 <!-- RADAR_NEWS_START -->
 _Updated 2026-12-25_
 
-- Ramp reports a 30% cut in LLM token spend and 74% of PRs auto‑generated, hinting at a market for AI‑driven code‑review & spend‑tracking SaaS.
-- Weave Router’s open‑source proxy can route LLM calls to the cheapest provider in <50 ms, delivering 40‑70% cost savings for AI‑heavy workloads.
-- Google’s Gemini Titanium model outperforms rivals in vulnerability discovery, opening a niche for AI‑powered security scanning services.
-- Meta’s new anonymisation framework lets developers scrub PII from unstructured corpora while preserving linguistic fidelity, a boon for compliant data pipelines.
-- CleanBench benchmark shows LLM‑based data cleaners still mis‑classify rare values, highlighting demand for human‑in‑the‑loop data‑quality micro‑services.
+- Phonon Nano delivers an 8.4 MB ASR model that transcribes an hour of audio in 1.8 seconds on a laptop, unlocking ultra‑lightweight speech‑to‑text pipelines.
+- Pinterest’s AI analyst now gathers business context before generating SQL/Python, enforces partition filters and limits, and surfaces each step for human review, achieving 88% first‑pass success.
+- Algolia’s new paper shows most AI‑app failures stem from the retrieval layer; it proposes golden‑query regression, latency budgets, and hybrid keyword‑vector guards.
+- CoreWeave Forge stitches model serving, logging, and evaluation into a single plug‑and‑play workflow, eliminating copy‑paste and spreadsheet friction for AI teams.
+- Perplexity’s Agent API adds a sandboxed Chromium browser that can fill forms, scrape structured data, and interact with web pages, raising automation success rates at modest cost.
 <!-- RADAR_NEWS_END -->
 
 ## Project Idea Bank
 <!-- IDEAS_TABLE_START -->
 | Date | Domain | Idea | Target Markets |
 | :--- | :--- | :--- | :--- |
+| 2026-12-25 | `AI-Workflows` | [Edge‑ASR Audio Ingestion for Compliance & Analytics](ideas/2026-12-25-edge-asr-warehouse.md) | Global Compliance Teams, Field‑Ops SMEs, Regulated Industries (Finance, Healthcare) |
+| 2026-12-25 | `AI-Workflows` | [Retrieval Guard for Web‑Agent Automation](ideas/2026-12-25-retrieval-guard-browser-agent.md) | SaaS product teams, FinTech automation startups, E‑commerce price‑monitoring services |
 | 2026-12-25 | `AI-Workflows` | [Cost‑Optimized LLM Routing & Decision API](ideas/2026-12-25-llm-cost-router-decision-api.md) | Global SaaS product teams, FinTech risk ops, Enterprise AI platforms |
 | 2026-12-25 | `Data-Engineering` | [CleanBench‑Lite: Human‑in‑the‑Loop Data Cleaning Service](ideas/2026-12-25-cleanbench-lite-data-cleaner.md) | Global SMBs with ETL pipelines, Marketing analytics teams, E‑commerce product ops |
 | 2026-12-25 | `AI-Workflows` | [WhatsApp Multi‑Agent Workflow Builder](ideas/2026-12-25-whatsapp-pi-roam-multiagent-workflow.md) | Global SMBs using WhatsApp for sales & support, Emerging‑market enterprises with low‑cost mobile workflows |
