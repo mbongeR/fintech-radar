@@ -7,17 +7,19 @@ Automated, open-source pipeline that distills daily tech, data, and AI newslette
 <!-- RADAR_NEWS_START -->
 _Updated 2026-12-26_
 
-- Google rolls out Gemini Agent for Workspace, letting enterprises run Gemini‑4, Claude‑5.5 and OpenAI models as per‑user "minis" with a unified admin console.
-- Grab’s internal analytics agents now pass a rigorous exam that auto‑routes data‑quality failures to the owning analyst, boosting correctness from 15% to 90%+. 
-- Wix releases a read‑only AI DBA assistant that runs health‑checks and suggests fixes across hundreds of PostgreSQL/MySQL clusters without writing data.
-- Cohere open‑sources Transcribe 2 and Transcribe 2 Nano, the most accurate open‑weight speech‑to‑text models, optimized for low‑cost inference.
-- Datadog publishes a framework for monitoring ultra‑ephemeral workloads, emphasizing dynamic metric discovery and cheap time‑series storage.
+- RunMyJobs launches a cloud‑agnostic, event‑driven orchestration layer that replaces cron‑style schedulers with audit‑ready DAGs and AI‑agent governance.
+- Amazon unveils Ergo, an open‑weight LLM delivering 400 tps on Bedrock, purpose‑built for low‑cost, high‑throughput agentic workflows.
+- AWS Athena preview now runs on DuckDB, promising up to 2× faster queries and 50% lower compute spend for serverless analytics.
+- Google GKE adds self‑service scaling for 5,000‑node clusters in under five minutes, automating massive capacity bursts without tickets.
+- Gemini 4 Live introduces sub‑second real‑time voice transcription and live translation, opening ultra‑low‑latency multilingual voice interfaces.
 <!-- RADAR_NEWS_END -->
 
 ## Project Idea Bank
 <!-- IDEAS_TABLE_START -->
 | Date | Domain | Idea | Target Markets |
 | :--- | :--- | :--- | :--- |
+| 2026-12-26 | `AI-Workflows` | [Secure Agent Orchestrator for SMBs](ideas/2026-12-26-secure-agent-orchestrator.md) | Global SMBs with AI‑automation pilots, Tech‑enabled B2B service providers |
+| 2026-12-26 | `Data-Engineering` | [DuckDB‑Athena Cost‑Optimizer Connector](ideas/2026-12-26-duckdb-analytics-connector.md) | Global data‑engineering teams at Series‑A/B SaaS startups, Consultancies building client data warehouses |
 | 2026-12-26 | `AI-Workflows` | [Gemini Mini Provisioner & Policy Hub](ideas/2026-12-26-gemini-mini-provisioner.md) | Global mid‑size enterprises, Data‑centric SaaS teams |
 | 2026-12-26 | `Data-Engineering` | [Data Exam Engine](ideas/2026-12-26-data-quality-exam-saas.md) | Global data engineering teams, Analytics consultancies |
 | 2026-12-25 | `AI-Workflows` | [Edge‑ASR Audio Ingestion for Compliance & Analytics](ideas/2026-12-25-edge-asr-warehouse.md) | Global Compliance Teams, Field‑Ops SMEs, Regulated Industries (Finance, Healthcare) |
