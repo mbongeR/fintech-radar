@@ -5,19 +5,21 @@ Automated, open-source pipeline that distills daily tech, data, and AI newslette
 
 ## Latest Tech Radar
 <!-- RADAR_NEWS_START -->
-_Updated 2026-12-25_
+_Updated 2026-12-26_
 
-- Phonon Nano delivers an 8.4 MB ASR model that transcribes an hour of audio in 1.8 seconds on a laptop, unlocking ultra‑lightweight speech‑to‑text pipelines.
-- Pinterest’s AI analyst now gathers business context before generating SQL/Python, enforces partition filters and limits, and surfaces each step for human review, achieving 88% first‑pass success.
-- Algolia’s new paper shows most AI‑app failures stem from the retrieval layer; it proposes golden‑query regression, latency budgets, and hybrid keyword‑vector guards.
-- CoreWeave Forge stitches model serving, logging, and evaluation into a single plug‑and‑play workflow, eliminating copy‑paste and spreadsheet friction for AI teams.
-- Perplexity’s Agent API adds a sandboxed Chromium browser that can fill forms, scrape structured data, and interact with web pages, raising automation success rates at modest cost.
+- Google rolls out Gemini Agent for Workspace, letting enterprises run Gemini‑4, Claude‑5.5 and OpenAI models as per‑user "minis" with a unified admin console.
+- Grab’s internal analytics agents now pass a rigorous exam that auto‑routes data‑quality failures to the owning analyst, boosting correctness from 15% to 90%+. 
+- Wix releases a read‑only AI DBA assistant that runs health‑checks and suggests fixes across hundreds of PostgreSQL/MySQL clusters without writing data.
+- Cohere open‑sources Transcribe 2 and Transcribe 2 Nano, the most accurate open‑weight speech‑to‑text models, optimized for low‑cost inference.
+- Datadog publishes a framework for monitoring ultra‑ephemeral workloads, emphasizing dynamic metric discovery and cheap time‑series storage.
 <!-- RADAR_NEWS_END -->
 
 ## Project Idea Bank
 <!-- IDEAS_TABLE_START -->
 | Date | Domain | Idea | Target Markets |
 | :--- | :--- | :--- | :--- |
+| 2026-12-26 | `AI-Workflows` | [Gemini Mini Provisioner & Policy Hub](ideas/2026-12-26-gemini-mini-provisioner.md) | Global mid‑size enterprises, Data‑centric SaaS teams |
+| 2026-12-26 | `Data-Engineering` | [Data Exam Engine](ideas/2026-12-26-data-quality-exam-saas.md) | Global data engineering teams, Analytics consultancies |
 | 2026-12-25 | `AI-Workflows` | [Edge‑ASR Audio Ingestion for Compliance & Analytics](ideas/2026-12-25-edge-asr-warehouse.md) | Global Compliance Teams, Field‑Ops SMEs, Regulated Industries (Finance, Healthcare) |
 | 2026-12-25 | `AI-Workflows` | [Retrieval Guard for Web‑Agent Automation](ideas/2026-12-25-retrieval-guard-browser-agent.md) | SaaS product teams, FinTech automation startups, E‑commerce price‑monitoring services |
 | 2026-12-25 | `AI-Workflows` | [Cost‑Optimized LLM Routing & Decision API](ideas/2026-12-25-llm-cost-router-decision-api.md) | Global SaaS product teams, FinTech risk ops, Enterprise AI platforms |
