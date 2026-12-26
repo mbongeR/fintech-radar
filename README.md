@@ -7,17 +7,19 @@ Automated, open-source pipeline that distills daily tech, data, and AI newslette
 <!-- RADAR_NEWS_START -->
 _Updated 2026-12-26_
 
-- RunMyJobs launches a cloud‑agnostic, event‑driven orchestration layer that replaces cron‑style schedulers with audit‑ready DAGs and AI‑agent governance.
-- Amazon unveils Ergo, an open‑weight LLM delivering 400 tps on Bedrock, purpose‑built for low‑cost, high‑throughput agentic workflows.
-- AWS Athena preview now runs on DuckDB, promising up to 2× faster queries and 50% lower compute spend for serverless analytics.
-- Google GKE adds self‑service scaling for 5,000‑node clusters in under five minutes, automating massive capacity bursts without tickets.
-- Gemini 4 Live introduces sub‑second real‑time voice transcription and live translation, opening ultra‑low‑latency multilingual voice interfaces.
+- Amazon unveiled Ergo, an open‑weight foundation model for code generation and AI agents, paired with a new Trainium inference chip that slashes LLM inference costs.
+- AWS Bedrock now offers tiered inference pricing (reserved, priority, batch) plus built‑in spend attribution, making AI cost‑tracking a first‑class feature.
+- OpenSearch 3.9 adds trillion‑scale vector search with sub‑25 ms latency and 40× lower per‑vector cost, unlocking cheap, massive semantic search workloads.
+- LinkedIn’s “Database Pin” pattern enables zero‑downtime migrations with strong read‑after‑write guarantees by short‑lived routing records in KV stores.
+- Project C2 (Amazon’s AI‑augmented bug hunting) demonstrates LLM‑driven code QA, surfacing hundreds of bugs in open‑source projects and soon opening to customers.
 <!-- RADAR_NEWS_END -->
 
 ## Project Idea Bank
 <!-- IDEAS_TABLE_START -->
 | Date | Domain | Idea | Target Markets |
 | :--- | :--- | :--- | :--- |
+| 2026-12-26 | `AI-Workflows` | [Ergo Ontology ETL Builder](ideas/2026-12-26-ergo-ontology-etl-saas.md) | Global Data Engineering Teams, Mid‑size SaaS Companies |
+| 2026-12-26 | `Data-Engineering` | [PinMigrate – Zero‑Downtime DB Cut‑Over Service](ideas/2026-12-26-db-pin-migration-assistant.md) | Mid‑size Enterprises, SaaS Platforms undergoing DB upgrades |
 | 2026-12-26 | `AI-Workflows` | [Secure Agent Orchestrator for SMBs](ideas/2026-12-26-secure-agent-orchestrator.md) | Global SMBs with AI‑automation pilots, Tech‑enabled B2B service providers |
 | 2026-12-26 | `Data-Engineering` | [DuckDB‑Athena Cost‑Optimizer Connector](ideas/2026-12-26-duckdb-analytics-connector.md) | Global data‑engineering teams at Series‑A/B SaaS startups, Consultancies building client data warehouses |
 | 2026-12-26 | `AI-Workflows` | [Gemini Mini Provisioner & Policy Hub](ideas/2026-12-26-gemini-mini-provisioner.md) | Global mid‑size enterprises, Data‑centric SaaS teams |
