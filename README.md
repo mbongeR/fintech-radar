@@ -7,17 +7,19 @@ Automated, open-source pipeline that distills daily tech, data, and AI newslette
 <!-- RADAR_NEWS_START -->
 _Updated 2026-12-27_
 
-- Multi‑agent AI coding is exploding, but teams lack visibility – audit tools for agent actions are now a hot need.
-- LinkedIn’s browser‑native AI agent shows the power of DOM‑level playbooks to auto‑generate tickets, slides, and more.
-- OpenAI’s new cost‑optimized models and private inference pilot signal a shift toward cheaper, privacy‑first LLM usage.
-- Polars 2.2 adds out‑of‑core joins, Iceberg DML, and disk‑spilling, turning a single‑node dataframe lib into a production‑grade ETL engine.
-- SpaceX’s FCC‑approved plan for a million satellite data‑centers opens a new edge‑compute layer for AI workloads.
+- StackAI and Tines 3B push no‑code AI agent canvases into the SMB space, adding governance layers like RBAC, MFA and audit trails.
+- Stripe Treasury’s public preview lets AI agents initiate ACH transfers, currency conversions and top‑ups, opening rule‑based auto‑pay use‑cases.
+- Google open‑sources Agent Substrate and gVisor to the CNCF, enabling secure, state‑preserving execution of LLM‑driven agents on Kubernetes.
+- Gemini API now supports Tool Retrieval, letting LLMs automatically discover and invoke registered HTTP/webhook functions as part of a workflow.
+- AI‑coding agents can autonomously build and maintain DLT pipelines, and the connector market has exploded to ~28 k custom sources, 40× larger than traditional catalogs.
 <!-- RADAR_NEWS_END -->
 
 ## Project Idea Bank
 <!-- IDEAS_TABLE_START -->
 | Date | Domain | Idea | Target Markets |
 | :--- | :--- | :--- | :--- |
+| 2026-12-27 | `Payments-FX` | [Auto‑Pay Bot for SMBs (Stripe + Gemini Tool Retrieval)](ideas/2026-12-27-stripe-gemini-payment-bot.md) | SMBs with <$5M annual revenue, Subscription‑based e‑commerce merchants |
+| 2026-12-27 | `Data-Engineering` | [AI‑Generated Data Source Connectors](ideas/2026-12-27-agentic-connector-marketplace.md) | Growth‑stage SaaS startups, Consultancies building one‑off data pipelines |
 | 2026-12-27 | `Data-Engineering` | [Polars‑as‑a‑Service: Out‑of‑Core ETL for Lean Startups](ideas/2026-12-27-polars-as-a-service-outofcore-etl.md) | Bootstrapped SaaS founders, Early‑stage data teams, Developer‑first B2B products |
 | 2026-12-27 | `AI-Workflows` | [Private LLM Wrapper & Token Guard](ideas/2026-12-27-private-llm-wrapper-token-guard.md) | Regulated SaaS vendors, FinTech & HealthTech platforms, Enterprise AI product teams |
 | 2026-12-26 | `AI-Workflows` | [Ergo Ontology ETL Builder](ideas/2026-12-26-ergo-ontology-etl-saas.md) | Global Data Engineering Teams, Mid‑size SaaS Companies |
