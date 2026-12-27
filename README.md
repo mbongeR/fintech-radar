@@ -7,17 +7,18 @@ Automated, open-source pipeline that distills daily tech, data, and AI newslette
 <!-- RADAR_NEWS_START -->
 _Updated 2026-12-27_
 
-- StackAI and Tines 3B push no‑code AI agent canvases into the SMB space, adding governance layers like RBAC, MFA and audit trails.
-- Stripe Treasury’s public preview lets AI agents initiate ACH transfers, currency conversions and top‑ups, opening rule‑based auto‑pay use‑cases.
-- Google open‑sources Agent Substrate and gVisor to the CNCF, enabling secure, state‑preserving execution of LLM‑driven agents on Kubernetes.
-- Gemini API now supports Tool Retrieval, letting LLMs automatically discover and invoke registered HTTP/webhook functions as part of a workflow.
-- AI‑coding agents can autonomously build and maintain DLT pipelines, and the connector market has exploded to ~28 k custom sources, 40× larger than traditional catalogs.
+- AWS ExtendDB 1.0 lets you run DynamoDB‑compatible workloads on PostgreSQL, SQLite, Cassandra or MongoDB, opening cheap edge‑store options.
+- MongoDB’s acquisition of Firebolt adds sub‑second, real‑time analytics directly on operational data, blurring the OLTP/OLAP line.
+- Replit Missions and Vercel’s eve 1.0 both ship turnkey runtimes for coordinating fleets of LLM agents with budgets, approvals and observability.
+- OpenAI’s ChatGPT Wallet tokenises payments so AI agents can buy goods without ever seeing raw card data, adding a secure checkout layer for bots.
+- Cloudflare’s Kitesurf browser engine runs full‑stack web pages inside Workers, giving AI agents cheap, headless browsing and scraping capabilities.
 <!-- RADAR_NEWS_END -->
 
 ## Project Idea Bank
 <!-- IDEAS_TABLE_START -->
 | Date | Domain | Idea | Target Markets |
 | :--- | :--- | :--- | :--- |
+| 2026-12-27 | `AI-Workflows` | [Agentic Workflow Orchestrator for B2B Ops](ideas/2026-12-27-agentic-workflow-orchestrator.md) | Global SMB Ops Teams, Enterprise Process Automation Offices |
 | 2026-12-27 | `Payments-FX` | [Auto‑Pay Bot for SMBs (Stripe + Gemini Tool Retrieval)](ideas/2026-12-27-stripe-gemini-payment-bot.md) | SMBs with <$5M annual revenue, Subscription‑based e‑commerce merchants |
 | 2026-12-27 | `Data-Engineering` | [AI‑Generated Data Source Connectors](ideas/2026-12-27-agentic-connector-marketplace.md) | Growth‑stage SaaS startups, Consultancies building one‑off data pipelines |
 | 2026-12-27 | `Data-Engineering` | [Polars‑as‑a‑Service: Out‑of‑Core ETL for Lean Startups](ideas/2026-12-27-polars-as-a-service-outofcore-etl.md) | Bootstrapped SaaS founders, Early‑stage data teams, Developer‑first B2B products |
