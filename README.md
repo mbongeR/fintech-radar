@@ -5,19 +5,21 @@ Automated, open-source pipeline that distills daily tech, data, and AI newslette
 
 ## Latest Tech Radar
 <!-- RADAR_NEWS_START -->
-_Updated 2026-12-26_
+_Updated 2026-12-27_
 
-- Amazon unveiled Ergo, an open‑weight foundation model for code generation and AI agents, paired with a new Trainium inference chip that slashes LLM inference costs.
-- AWS Bedrock now offers tiered inference pricing (reserved, priority, batch) plus built‑in spend attribution, making AI cost‑tracking a first‑class feature.
-- OpenSearch 3.9 adds trillion‑scale vector search with sub‑25 ms latency and 40× lower per‑vector cost, unlocking cheap, massive semantic search workloads.
-- LinkedIn’s “Database Pin” pattern enables zero‑downtime migrations with strong read‑after‑write guarantees by short‑lived routing records in KV stores.
-- Project C2 (Amazon’s AI‑augmented bug hunting) demonstrates LLM‑driven code QA, surfacing hundreds of bugs in open‑source projects and soon opening to customers.
+- Multi‑agent AI coding is exploding, but teams lack visibility – audit tools for agent actions are now a hot need.
+- LinkedIn’s browser‑native AI agent shows the power of DOM‑level playbooks to auto‑generate tickets, slides, and more.
+- OpenAI’s new cost‑optimized models and private inference pilot signal a shift toward cheaper, privacy‑first LLM usage.
+- Polars 2.2 adds out‑of‑core joins, Iceberg DML, and disk‑spilling, turning a single‑node dataframe lib into a production‑grade ETL engine.
+- SpaceX’s FCC‑approved plan for a million satellite data‑centers opens a new edge‑compute layer for AI workloads.
 <!-- RADAR_NEWS_END -->
 
 ## Project Idea Bank
 <!-- IDEAS_TABLE_START -->
 | Date | Domain | Idea | Target Markets |
 | :--- | :--- | :--- | :--- |
+| 2026-12-27 | `Data-Engineering` | [Polars‑as‑a‑Service: Out‑of‑Core ETL for Lean Startups](ideas/2026-12-27-polars-as-a-service-outofcore-etl.md) | Bootstrapped SaaS founders, Early‑stage data teams, Developer‑first B2B products |
+| 2026-12-27 | `AI-Workflows` | [Private LLM Wrapper & Token Guard](ideas/2026-12-27-private-llm-wrapper-token-guard.md) | Regulated SaaS vendors, FinTech & HealthTech platforms, Enterprise AI product teams |
 | 2026-12-26 | `AI-Workflows` | [Ergo Ontology ETL Builder](ideas/2026-12-26-ergo-ontology-etl-saas.md) | Global Data Engineering Teams, Mid‑size SaaS Companies |
 | 2026-12-26 | `Data-Engineering` | [PinMigrate – Zero‑Downtime DB Cut‑Over Service](ideas/2026-12-26-db-pin-migration-assistant.md) | Mid‑size Enterprises, SaaS Platforms undergoing DB upgrades |
 | 2026-12-26 | `AI-Workflows` | [Secure Agent Orchestrator for SMBs](ideas/2026-12-26-secure-agent-orchestrator.md) | Global SMBs with AI‑automation pilots, Tech‑enabled B2B service providers |
