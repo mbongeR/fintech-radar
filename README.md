@@ -5,19 +5,21 @@ Automated, open-source pipeline that distills daily tech, data, and AI newslette
 
 ## Latest Tech Radar
 <!-- RADAR_NEWS_START -->
-_Updated 2026-12-27_
+_Updated 2026-12-28_
 
-- AWS ExtendDB 1.0 lets you run DynamoDB‑compatible workloads on PostgreSQL, SQLite, Cassandra or MongoDB, opening cheap edge‑store options.
-- MongoDB’s acquisition of Firebolt adds sub‑second, real‑time analytics directly on operational data, blurring the OLTP/OLAP line.
-- Replit Missions and Vercel’s eve 1.0 both ship turnkey runtimes for coordinating fleets of LLM agents with budgets, approvals and observability.
-- OpenAI’s ChatGPT Wallet tokenises payments so AI agents can buy goods without ever seeing raw card data, adding a secure checkout layer for bots.
-- Cloudflare’s Kitesurf browser engine runs full‑stack web pages inside Workers, giving AI agents cheap, headless browsing and scraping capabilities.
+- kagent 1.0 GA becomes a CNCF incubating project, enabling AI agents to run as auto‑suspended actors on shared Kubernetes pools and slashing per‑agent cloud costs.
+- Anthropic’s Claude Data launches GA, offering natural‑language query, certification, and shareable dashboards over Redshift, BigQuery, ClickHouse and Snowflake.
+- NVIDIA open‑sources Auto Ontology, turning warehouse metadata into a certified semantic graph with provenance‑ready LLM query support.
+- Google’s Gemini Decisions API now delivers calibrated multimodal recommendations and can auto‑generate multi‑screen UI flows for rapid prototyping.
+- Canada’s Real‑Time Rail (RTR) payments system goes live, giving banks and fintechs instant 24/7 settlement and new low‑cost payout opportunities.
 <!-- RADAR_NEWS_END -->
 
 ## Project Idea Bank
 <!-- IDEAS_TABLE_START -->
 | Date | Domain | Idea | Target Markets |
 | :--- | :--- | :--- | :--- |
+| 2026-12-28 | `Data-Engineering` | [Semantic Graph Warehouse Connector](ideas/2026-12-28-semantic-graph-warehouse-connector.md) | Global SMB data teams, Mid‑size SaaS product analytics groups |
+| 2026-12-28 | `Data-Engineering` | [Instant DB‑Branch Sandbox Service](ideas/2026-12-28-instant-db-branch-sandbox-service.md) | Global SaaS startups, CI/CD pipeline providers, AI‑agent developers |
 | 2026-12-27 | `AI-Workflows` | [Agentic Workflow Orchestrator for B2B Ops](ideas/2026-12-27-agentic-workflow-orchestrator.md) | Global SMB Ops Teams, Enterprise Process Automation Offices |
 | 2026-12-27 | `Payments-FX` | [Auto‑Pay Bot for SMBs (Stripe + Gemini Tool Retrieval)](ideas/2026-12-27-stripe-gemini-payment-bot.md) | SMBs with <$5M annual revenue, Subscription‑based e‑commerce merchants |
 | 2026-12-27 | `Data-Engineering` | [AI‑Generated Data Source Connectors](ideas/2026-12-27-agentic-connector-marketplace.md) | Growth‑stage SaaS startups, Consultancies building one‑off data pipelines |
