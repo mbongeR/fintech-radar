@@ -7,17 +7,19 @@ Automated, open-source pipeline that distills daily tech, data, and AI newslette
 <!-- RADAR_NEWS_START -->
 _Updated 2026-12-28_
 
-- kagent 1.0 GA becomes a CNCF incubating project, enabling AI agents to run as auto‑suspended actors on shared Kubernetes pools and slashing per‑agent cloud costs.
-- Anthropic’s Claude Data launches GA, offering natural‑language query, certification, and shareable dashboards over Redshift, BigQuery, ClickHouse and Snowflake.
-- NVIDIA open‑sources Auto Ontology, turning warehouse metadata into a certified semantic graph with provenance‑ready LLM query support.
-- Google’s Gemini Decisions API now delivers calibrated multimodal recommendations and can auto‑generate multi‑screen UI flows for rapid prototyping.
-- Canada’s Real‑Time Rail (RTR) payments system goes live, giving banks and fintechs instant 24/7 settlement and new low‑cost payout opportunities.
+- Apple’s Claris ‘Harbor’ lets Mac‑silicon machines pool RAM over Thunderbolt 5 to run private LLM inference clusters for regulated enterprises.
+- OpenRouter unveiled an Auto Router that picks the fastest, cheapest model by weighing 11 request factors, plus an Auto Code router with pluggable governance policies.
+- LLM‑powered coding agents (Claude Code, Cursor, Copilot) are now being wired to Sentry so production errors can auto‑generate test‑validated PRs.
+- Google released Gemini 4 Carbon – a high‑performing, low‑cost LLM with built‑in cybersecurity features and a multi‑agent /swarm API for complex workflows.
+- Meta’s new Muse Ember model delivers Claude‑Haiku‑level reasoning at a third of the cost, optimized for tool‑calling, code assistance, and document parsing.
 <!-- RADAR_NEWS_END -->
 
 ## Project Idea Bank
 <!-- IDEAS_TABLE_START -->
 | Date | Domain | Idea | Target Markets |
 | :--- | :--- | :--- | :--- |
+| 2026-12-28 | `AI-Workflows` | [Cost‑Governed LLM Router for Enterprise Apps](ideas/2026-12-28-llm-cost-governance-router.md) | Global SaaS product teams, FinTech & RegTech platforms |
+| 2026-12-28 | `AI-Workflows` | [Sentry Auto‑Fix Agent](ideas/2026-12-28-sentry-auto-fix-agent.md) | Mid‑size SaaS startups, Enterprise engineering orgs with CI/CD pipelines |
 | 2026-12-28 | `Data-Engineering` | [Semantic Graph Warehouse Connector](ideas/2026-12-28-semantic-graph-warehouse-connector.md) | Global SMB data teams, Mid‑size SaaS product analytics groups |
 | 2026-12-28 | `Data-Engineering` | [Instant DB‑Branch Sandbox Service](ideas/2026-12-28-instant-db-branch-sandbox-service.md) | Global SaaS startups, CI/CD pipeline providers, AI‑agent developers |
 | 2026-12-27 | `AI-Workflows` | [Agentic Workflow Orchestrator for B2B Ops](ideas/2026-12-27-agentic-workflow-orchestrator.md) | Global SMB Ops Teams, Enterprise Process Automation Offices |
