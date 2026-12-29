@@ -7,17 +7,19 @@ Automated, open-source pipeline that distills daily tech, data, and AI newslette
 <!-- RADAR_NEWS_START -->
 _Updated 2026-12-29_
 
-- Google Cloud unveiled a detailed guide and new Agent Substrate runtime (now CNCF sandbox) to make large‑scale, low‑latency AI agent deployments easier on GKE.
-- Anthropic’s Inkling 2 Small MoE model (594 B params) adds visual input and iterative refinement for web, game, and 3D design, with open‑source weights coming soon.
-- Stripe Treasury launched in the UK, offering API‑first bank‑grade accounts, virtual cards, and cash‑flow automation for SaaS founders.
-- OnePay introduced stable‑coin deposits that instantly convert to fiat via Stripe, bridging crypto wallets with traditional banking flows.
-- Grafana Cloud added Trace Linkage, correlating OpenTelemetry traces with database query logs for end‑to‑end performance visibility.
+- Apple opens Siri to developers via App Intents, enabling multi‑step voice workflows and Spotlight semantic search integration.
+- Anthropic’s Claude adds Message Threads, letting agents send only incremental messages and cutting first‑token latency by ~35% for large contexts.
+- PostHog releases an AI‑agent evaluation framework that reproduces real incident logs and automatically surfaces bug‑fix suggestions.
+- DBOS shows PostgreSQL can run 1 M durable workflow ops/sec using advisory‑lock sharding, proving ultra‑scalable DB‑backed orchestration.
+- Mistral open‑sources trillion‑parameter Large‑4 weights, offering a high‑performance, self‑hostable LLM for security‑focused workloads.
 <!-- RADAR_NEWS_END -->
 
 ## Project Idea Bank
 <!-- IDEAS_TABLE_START -->
 | Date | Domain | Idea | Target Markets |
 | :--- | :--- | :--- | :--- |
+| 2026-12-29 | `AI-Workflows` | [Siri Voice Agent Connector for SaaS Workflows](ideas/2026-12-29-siri-voice-agent-connector.md) | Global B2B SaaS customers (CRM, ticketing, inventory), Field service teams |
+| 2026-12-29 | `Data-Engineering` | [Incident AI Sandbox – Automated Bug Reproduction for Ops Teams](ideas/2026-12-29-incident-ai-sandbox.md) | Mid‑size SaaS companies, DevOps / Site Reliability teams |
 | 2026-12-29 | `AI-Workflows` | [AgentOps Observability SaaS](ideas/2026-12-29-agent-ops-observability-saas.md) | Global AI product teams, Startups building autonomous agents |
 | 2026-12-29 | `Fintech` | [Stablecoin Cash‑Flow Automation for Marketplaces](ideas/2026-12-29-stablecoin-cashflow-automation-for-marketplaces.md) | Digital marketplaces (e‑commerce, gig platforms), Subscription SaaS with global creators |
 | 2026-12-28 | `AI-Workflows` | [Cost‑Governed LLM Router for Enterprise Apps](ideas/2026-12-28-llm-cost-governance-router.md) | Global SaaS product teams, FinTech & RegTech platforms |
