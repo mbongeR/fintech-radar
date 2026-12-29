@@ -7,17 +7,19 @@ Automated, open-source pipeline that distills daily tech, data, and AI newslette
 <!-- RADAR_NEWS_START -->
 _Updated 2026-12-29_
 
-- Apple opens Siri to developers via App Intents, enabling multi‑step voice workflows and Spotlight semantic search integration.
-- Anthropic’s Claude adds Message Threads, letting agents send only incremental messages and cutting first‑token latency by ~35% for large contexts.
-- PostHog releases an AI‑agent evaluation framework that reproduces real incident logs and automatically surfaces bug‑fix suggestions.
-- DBOS shows PostgreSQL can run 1 M durable workflow ops/sec using advisory‑lock sharding, proving ultra‑scalable DB‑backed orchestration.
-- Mistral open‑sources trillion‑parameter Large‑4 weights, offering a high‑performance, self‑hostable LLM for security‑focused workloads.
+- DoorDash’s $17B acquisition of Instacart creates a unified, real‑time logistics data lake spanning restaurants, grocery stores, and drivers.
+- NVIDIA open‑weights Nemotron 3.5 Transcribe now offers multilingual, speaker‑attributed audio‑to‑text with fine‑tuning hooks for niche vocabularies.
+- Instinct launches programmable AI‑agent wallets with Visa virtual‑card spend caps, enabling autonomous purchasing for bots.
+- Slack’s new Code API lets AI agents spin up dedicated code channels, share files, and archive work, opening a managed‑agent‑CI/CD workflow surface.
+- Netflix’s LLM‑driven log‑span detector cuts engineer debugging time by feeding only the most relevant log fragments to the model.
 <!-- RADAR_NEWS_END -->
 
 ## Project Idea Bank
 <!-- IDEAS_TABLE_START -->
 | Date | Domain | Idea | Target Markets |
 | :--- | :--- | :--- | :--- |
+| 2026-12-29 | `AI-Workflows` | [Agent Optimiser – Plug‑and‑Play Performance Guard for LLM Agents](ideas/2026-12-29-agent-optimiser-lib.md) | Mid‑size SaaS product teams, Enterprise AI Ops groups |
+| 2026-12-29 | `Fintech` | [SpendGuard – AI‑Agent Wallets with Automated Spend Caps](ideas/2026-12-29-ai-agent-wallet-platform.md) | E‑commerce marketplaces, SaaS subscription managers, Enterprise procurement teams |
 | 2026-12-29 | `AI-Workflows` | [Siri Voice Agent Connector for SaaS Workflows](ideas/2026-12-29-siri-voice-agent-connector.md) | Global B2B SaaS customers (CRM, ticketing, inventory), Field service teams |
 | 2026-12-29 | `Data-Engineering` | [Incident AI Sandbox – Automated Bug Reproduction for Ops Teams](ideas/2026-12-29-incident-ai-sandbox.md) | Mid‑size SaaS companies, DevOps / Site Reliability teams |
 | 2026-12-29 | `AI-Workflows` | [AgentOps Observability SaaS](ideas/2026-12-29-agent-ops-observability-saas.md) | Global AI product teams, Startups building autonomous agents |
