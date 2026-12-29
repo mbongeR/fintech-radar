@@ -5,19 +5,21 @@ Automated, open-source pipeline that distills daily tech, data, and AI newslette
 
 ## Latest Tech Radar
 <!-- RADAR_NEWS_START -->
-_Updated 2026-12-28_
+_Updated 2026-12-29_
 
-- Apple’s Claris ‘Harbor’ lets Mac‑silicon machines pool RAM over Thunderbolt 5 to run private LLM inference clusters for regulated enterprises.
-- OpenRouter unveiled an Auto Router that picks the fastest, cheapest model by weighing 11 request factors, plus an Auto Code router with pluggable governance policies.
-- LLM‑powered coding agents (Claude Code, Cursor, Copilot) are now being wired to Sentry so production errors can auto‑generate test‑validated PRs.
-- Google released Gemini 4 Carbon – a high‑performing, low‑cost LLM with built‑in cybersecurity features and a multi‑agent /swarm API for complex workflows.
-- Meta’s new Muse Ember model delivers Claude‑Haiku‑level reasoning at a third of the cost, optimized for tool‑calling, code assistance, and document parsing.
+- Google Cloud unveiled a detailed guide and new Agent Substrate runtime (now CNCF sandbox) to make large‑scale, low‑latency AI agent deployments easier on GKE.
+- Anthropic’s Inkling 2 Small MoE model (594 B params) adds visual input and iterative refinement for web, game, and 3D design, with open‑source weights coming soon.
+- Stripe Treasury launched in the UK, offering API‑first bank‑grade accounts, virtual cards, and cash‑flow automation for SaaS founders.
+- OnePay introduced stable‑coin deposits that instantly convert to fiat via Stripe, bridging crypto wallets with traditional banking flows.
+- Grafana Cloud added Trace Linkage, correlating OpenTelemetry traces with database query logs for end‑to‑end performance visibility.
 <!-- RADAR_NEWS_END -->
 
 ## Project Idea Bank
 <!-- IDEAS_TABLE_START -->
 | Date | Domain | Idea | Target Markets |
 | :--- | :--- | :--- | :--- |
+| 2026-12-29 | `AI-Workflows` | [AgentOps Observability SaaS](ideas/2026-12-29-agent-ops-observability-saas.md) | Global AI product teams, Startups building autonomous agents |
+| 2026-12-29 | `Fintech` | [Stablecoin Cash‑Flow Automation for Marketplaces](ideas/2026-12-29-stablecoin-cashflow-automation-for-marketplaces.md) | Digital marketplaces (e‑commerce, gig platforms), Subscription SaaS with global creators |
 | 2026-12-28 | `AI-Workflows` | [Cost‑Governed LLM Router for Enterprise Apps](ideas/2026-12-28-llm-cost-governance-router.md) | Global SaaS product teams, FinTech & RegTech platforms |
 | 2026-12-28 | `AI-Workflows` | [Sentry Auto‑Fix Agent](ideas/2026-12-28-sentry-auto-fix-agent.md) | Mid‑size SaaS startups, Enterprise engineering orgs with CI/CD pipelines |
 | 2026-12-28 | `Data-Engineering` | [Semantic Graph Warehouse Connector](ideas/2026-12-28-semantic-graph-warehouse-connector.md) | Global SMB data teams, Mid‑size SaaS product analytics groups |
