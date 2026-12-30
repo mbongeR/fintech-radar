@@ -7,17 +7,19 @@ Automated, open-source pipeline that distills daily tech, data, and AI newslette
 <!-- RADAR_NEWS_START -->
 _Updated 2026-12-30_
 
-- Barclays plans to cut 5% of its workforce, banking on AI‑driven automation to slash finance & compliance costs.
-- Anthropic’s Claude is now available on Google Cloud via both Anthropic‑managed and GCP‑managed endpoints, unlocking easy plug‑in for enterprise workflows.
-- 1Password launches “Agents” – a zero‑knowledge credential hand‑off that lets AI bots act on web services without ever seeing passwords.
-- Harness adds AI‑budget caps that auto‑pause LLM usage once weekly spend limits are hit, delivering 37% cost reductions in tests.
-- Anthropic unveils Claude Duet, an autonomous AI agent that monitors apps, prioritises tasks and can act with user approval, currently in US‑only preview.
+- Anthropic launches Claude Duet, an enterprise LLM assistant that can call 6,000+ apps, shows step‑by‑step action previews, and blocks risky financial moves.
+- WorkOS unveils Pipes, a universal OAuth bridge that lets AI agents connect to 300+ SaaS tools without writing token‑refresh code.
+- MiniMax’s Flash M3.1 model delivers 3× faster inference and 70% lower cost, targeting high‑throughput agentic workloads.
+- Datadog’s Scout 1.0 introduces a cheap, fine‑tuned LLM for incident investigation that matches frontier model quality at a fraction of the price.
+- DuckDB 2.0 adds an AI‑agent mode, client‑server support and SQL triggers, enabling LLM‑driven data cleaning and schema generation inside the database.
 <!-- RADAR_NEWS_END -->
 
 ## Project Idea Bank
 <!-- IDEAS_TABLE_START -->
 | Date | Domain | Idea | Target Markets |
 | :--- | :--- | :--- | :--- |
+| 2026-12-30 | `AI-Workflows` | [Agentic OAuth Hub – Secure LLM Agent Integration Platform](ideas/2026-12-30-agentic-oauth-hub.md) | Mid‑size SaaS product teams, Global data & ops platforms |
+| 2026-12-30 | `AI-Workflows` | [Incident Postmortem Genie – Low‑Cost LLM Incident Summarizer](ideas/2026-12-30-incident-postmortem-genie.md) | DevOps teams at Series‑A/B SaaS companies, Managed service providers |
 | 2026-12-30 | `AI-Workflows` | [AI Budget Enforcer](ideas/2026-12-30-ai-budget-enforcer-saas.md) | Global SaaS product teams, Fintech & data‑intensive enterprises |
 | 2026-12-30 | `AI-Workflows` | [Claude Duet Connector](ideas/2026-12-30-claude-duet-connector.md) | Global SMB SaaS ops teams, Mid‑size e‑commerce & inventory platforms |
 | 2026-12-29 | `AI-Workflows` | [Agent Optimiser – Plug‑and‑Play Performance Guard for LLM Agents](ideas/2026-12-29-agent-optimiser-lib.md) | Mid‑size SaaS product teams, Enterprise AI Ops groups |
