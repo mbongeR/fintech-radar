@@ -5,19 +5,21 @@ Automated, open-source pipeline that distills daily tech, data, and AI newslette
 
 ## Latest Tech Radar
 <!-- RADAR_NEWS_START -->
-_Updated 2026-12-29_
+_Updated 2026-12-30_
 
-- DoorDash’s $17B acquisition of Instacart creates a unified, real‑time logistics data lake spanning restaurants, grocery stores, and drivers.
-- NVIDIA open‑weights Nemotron 3.5 Transcribe now offers multilingual, speaker‑attributed audio‑to‑text with fine‑tuning hooks for niche vocabularies.
-- Instinct launches programmable AI‑agent wallets with Visa virtual‑card spend caps, enabling autonomous purchasing for bots.
-- Slack’s new Code API lets AI agents spin up dedicated code channels, share files, and archive work, opening a managed‑agent‑CI/CD workflow surface.
-- Netflix’s LLM‑driven log‑span detector cuts engineer debugging time by feeding only the most relevant log fragments to the model.
+- Barclays plans to cut 5% of its workforce, banking on AI‑driven automation to slash finance & compliance costs.
+- Anthropic’s Claude is now available on Google Cloud via both Anthropic‑managed and GCP‑managed endpoints, unlocking easy plug‑in for enterprise workflows.
+- 1Password launches “Agents” – a zero‑knowledge credential hand‑off that lets AI bots act on web services without ever seeing passwords.
+- Harness adds AI‑budget caps that auto‑pause LLM usage once weekly spend limits are hit, delivering 37% cost reductions in tests.
+- Anthropic unveils Claude Duet, an autonomous AI agent that monitors apps, prioritises tasks and can act with user approval, currently in US‑only preview.
 <!-- RADAR_NEWS_END -->
 
 ## Project Idea Bank
 <!-- IDEAS_TABLE_START -->
 | Date | Domain | Idea | Target Markets |
 | :--- | :--- | :--- | :--- |
+| 2026-12-30 | `AI-Workflows` | [AI Budget Enforcer](ideas/2026-12-30-ai-budget-enforcer-saas.md) | Global SaaS product teams, Fintech & data‑intensive enterprises |
+| 2026-12-30 | `AI-Workflows` | [Claude Duet Connector](ideas/2026-12-30-claude-duet-connector.md) | Global SMB SaaS ops teams, Mid‑size e‑commerce & inventory platforms |
 | 2026-12-29 | `AI-Workflows` | [Agent Optimiser – Plug‑and‑Play Performance Guard for LLM Agents](ideas/2026-12-29-agent-optimiser-lib.md) | Mid‑size SaaS product teams, Enterprise AI Ops groups |
 | 2026-12-29 | `Fintech` | [SpendGuard – AI‑Agent Wallets with Automated Spend Caps](ideas/2026-12-29-ai-agent-wallet-platform.md) | E‑commerce marketplaces, SaaS subscription managers, Enterprise procurement teams |
 | 2026-12-29 | `AI-Workflows` | [Siri Voice Agent Connector for SaaS Workflows](ideas/2026-12-29-siri-voice-agent-connector.md) | Global B2B SaaS customers (CRM, ticketing, inventory), Field service teams |
