@@ -5,19 +5,21 @@ Automated, open-source pipeline that distills daily tech, data, and AI newslette
 
 ## Latest Tech Radar
 <!-- RADAR_NEWS_START -->
-_Updated 2026-12-30_
+_Updated 2027-01-01_
 
-- Amazon is negotiating a middleware layer that lets external AI agents (Meta, OpenAI) recommend products and complete checkout while Amazon retains payment flow and audit‑ready logs.
-- SpaceXSI demonstrated a custom C/C++ stack that trains a 3.6‑trillion‑parameter model in 20 days on 220k GB of data, proving massive‑scale GPU‑accelerated ETL is feasible.
-- LangChain released an Agentic Operating Model (AOM) checklist to govern, monitor, and continuously improve production AI agents at enterprise scale.
-- Cloudflare D1 shows how edge‑native, server‑less SQLite can be provisioned at millions‑scale, with metadata in Postgres and KV routing for ultra‑low latency.
-- Fireworks Nexus introduced a routing proxy that automatically selects the cheapest LLM for each request, falling back to higher‑quality models only when needed.
+- Xiaomi’s XR‑2 robots folded 3,294 boxes in 20 hrs, proving large‑scale, natural‑language‑driven factory automation is now production‑ready.
+- SpaceXSI’s Grok 5 LLM (1.8 T parameters) entered beta with a 50 % API discount, targeting hard‑engineering code and math tasks.
+- OpenAI is rolling out its custom “Jalapeño” inference chips, promising lower per‑token costs for high‑throughput workloads.
+- The NSA disclosed practical weaknesses in ECC, DSA and Diffie‑Hellman, urging immediate migration to post‑quantum‑ready primitives.
+- Anthropic announced a strategic shift to AI security, investing heavily in safeguards and compliance tooling for LLM deployments.
 <!-- RADAR_NEWS_END -->
 
 ## Project Idea Bank
 <!-- IDEAS_TABLE_START -->
 | Date | Domain | Idea | Target Markets |
 | :--- | :--- | :--- | :--- |
+| 2027-01-01 | `Data-Engineering` | [Legacy Crypto Audit CI/CD Plugin](ideas/2027-01-01-crypto-legacy-audit-ci.md) | Global SaaS & Fintech engineering teams, Mid‑size security consultancies |
+| 2027-01-01 | `AI-Workflows` | [AI Code Telemetry Shield](ideas/2027-01-01-ai-code-telemetry-shield.md) | Global software development shops, Enterprises with strict IP compliance (e.g., finance, pharma) |
 | 2026-12-30 | `AI-Workflows` | [AI‑Agent Commerce Broker](ideas/2026-12-30-ai-agent-commerce-broker.md) | Global e‑commerce platforms, Mid‑size D2C brands |
 | 2026-12-30 | `AI-Workflows` | [Timestral Forecasting Proxy](ideas/2026-12-30-timestral-forecasting-proxy.md) | E‑commerce inventory planners, Logistics & freight operators, SME finance teams |
 | 2026-12-30 | `AI-Workflows` | [Agentic OAuth Hub – Secure LLM Agent Integration Platform](ideas/2026-12-30-agentic-oauth-hub.md) | Mid‑size SaaS product teams, Global data & ops platforms |
